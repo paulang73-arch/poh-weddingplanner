@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poh Wedding | Perancang Perkahwinan Impian Anda</title>
+    <style>
+        /* --- CSS Reset & Variables --- */
+        :root {
+            --primary-color: #d4af37; /* Gold / Rose Gold theme */
+            --primary-hover: #b5952f;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --bg-light: #fdfbf7;
+            --bg-section: #f5eedc;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Navigation --- */
+        header {
+            background-color: var(--text-light);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            margin: 0 15px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 5%;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: var(--text-light);
+            min-height: 80vh;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            max-width: 800px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        /* --- Services Section --- */
+        .services {
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .section-subtitle {
+            margin-bottom: 50px;
+            color: #666;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--text-light);
+            padding: 40px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* --- Testimonial Section --- */
+        .testimonials {
+            background-color: var(--bg-section);
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- Lead Form Section --- */
+        .contact {
+            padding: 80px 5%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            background: var(--text-light);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 30px 5%;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Simplified for mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Poh Wedding</div>
+        <nav class="nav-links">
+            <a href="#servis">Pakej Kami</a>
+            <a href="#testimoni">Testimoni</a>
+            <a href="#hubungi">Hubungi Kami</a>
+        </nav>
+        <a href="#hubungi" class="btn">Tempah Slot</a>
+    </header>
+
+    <section class="hero">
+        <h1>Realisasikan Majlis Perkahwinan Impian Anda Tanpa Tekanan</h1>
+        <p>Dari perancangan rapi hingga pelaksanaan yang sempurna, Poh Wedding memastikan hari bahagia anda berjalan lancar dan penuh memori indah.</p>
+        <a href="#hubungi" class="btn">Dapatkan Konsultasi Percuma Hari Ini</a>
+    </section>
+
+    <section id="servis" class="services">
+        <h2 class="section-title">Apa Yang Kami Tawarkan?</h2>
+        <p class="section-subtitle">Penyelesaian menyeluruh untuk majlis raja sehari anda.</p>
+        
+        <div class="grid-container">
+            <div class="card">
+                <h3>Perancangan Menyeluruh (A to Z)</h3>
+                <p>Kami uruskan jadual, pembekal, vendor, dan bajet anda. Anda hanya perlu bersedia untuk tampil menawan pada hari majlis.</p>
+            </div>
+            <div class="card">
+                <h3>Pelamin & Dekorasi Eksklusif</h3>
+                <p>Sentuhan dekorasi moden, tradisional, atau tema khas mengikut citarasa dan impian anda.</p>
+            </div>
+            <div class="card">
+                <h3>Katering & Pengurusan Tetamu</h3>
+                <p>Sajian lazat dengan kualiti premium serta susun atur majlis yang teratur untuk keselesaan semua tetamu.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimoni" class="testimonials">
+        <h2 class="section-title">Apa Kata Pasangan Kami</h2>
+        <div class="grid-container">
+            <div class="card">
+                <p class="testimonial-text">"Poh Wedding jadikan majlis kami sangat teratur. Kami tak perlu pening kepala fikir tentang vendor. Sangat disyorkan!"</p>
+                <h4>- Amir & Sarah</h4>
+            </div>
+            <div class="card">
+                <p class="testimonial-text">"Dekorasi dewan sangat cantik, melebihi jangkaan kami. Ramai tetamu puji makanan katering sedap. Terima kasih Poh Wedding."</p>
+                <h4>- Hafiz & Aisyah</h4>
+            </div>
+        </div>
+    </section>
+
+    <section id="hubungi" class="contact">
+        <div class="contact-form">
+            <h2 class="section-title" style="text-align: center; font-size: 2rem;">Mula Rancang Majlis Anda</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Isi borang di bawah dan pasukan kami akan menghubungi anda dalam masa 24 jam untuk sesi perbincangan percuma.</p>
+            
+            <form id="leadForm">
+                <div class="form-group">
+                    <label for="name">Nama Penuh</label>
+                    <input type="text" id="name" placeholder="Masukkan nama anda" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Nombor Telefon (WhatsApp)</label>
+                    <input type="tel" id="phone" placeholder="Contoh: 0123456789" required>
+                </div>
+                <div class="form-group">
+                    <label for="date">Anggaran Tarikh Majlis</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="budget">Anggaran Bajet</label>
+                    <select id="budget" required>
+                        <option value="">Pilih Anggaran Bajet</option>
+                        <option value="Bawah RM20,000">Bawah RM20,000</option>
+                        <option value="RM20,000 - RM50,000">RM20,000 - RM50,000</option>
+                        <option value="RM50,000 ke atas">RM50,000 ke atas</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn submit-btn">Hantar Permohonan & Semak Kekosongan</button>
+            </form>
+            <div id="successMessage" style="display: none; text-align: center; color: green; margin-top: 20px; font-weight: bold;">
+                Terima kasih! Maklumat anda telah dihantar. Tetingkap WhatsApp akan dibuka sebentar lagi.
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h3 class="logo" style="color: var(--primary-color); margin-bottom: 10px;">Poh Wedding</h3>
+        <p>&copy; 2026 Poh Wedding Planning. Hak Cipta Terpelihara.</p>
+    </footer>
+
+    <script>
+        // Smooth Scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Form Submission Handler & WhatsApp Integration
+        const form = document.getElementById('leadForm');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Elak page dari reload
+            
+            // Ambil data dari input borang
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const date = document.getElementById('date').value;
+            const budget = document.getElementById('budget').value;
+
+            // Format mesej yang akan dihantar ke WhatsApp
+            const messageText = `Hai Poh Wedding, saya berminat untuk menempah pakej anda. 
+
+Maklumat saya adalah seperti berikut:
+- Nama: ${name}
+- No. Telefon: ${phone}
+- Tarikh Majlis: ${date}
+- Bajet: ${budget}
+
+Sila hubungi saya untuk perbincangan lanjut. Terima kasih!`;
+
+            // Nombor WhatsApp yang ditetapkan (Keluarkan '0' di depan dan tambah kod negara '60')
+            // 0129768358 menjadi 60129768358
+            const whatsappNumber = "60129768358";
+            
+            // Encode mesej supaya menjadi format URL yang sah
+            const encodedMessage = encodeURIComponent(messageText);
+            
+            // Hasilkan pautan WhatsApp API
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+            // Sembunyikan borang dan tunjuk mesej berjaya
+            form.style.display = 'none';
+            successMessage.style.display = 'block';
+
+            // Buka WhatsApp di tab/tetingkap baharu
+            window.open(whatsappURL, '_blank');
+        });
+    </script>
+</body>
+</html>
